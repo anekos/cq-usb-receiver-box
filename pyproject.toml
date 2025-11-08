@@ -1,0 +1,46 @@
+[project]
+name = "usb-receiver-box"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "anekos", email = "anekos@snca.net" }
+]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+usb-receiver-box = "usb_receiver_box:main"
+
+[build-system]
+requires = ["uv_build>=0.9.7,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "cadquery>=2.6.1",
+    "click>=8.3.0",
+    "click-cadquery>=0.2.0",
+    "mypy>=1.18.2",
+    "pydantic>=2.12.4",
+    "pytest>=8.4.2",
+    "ruff>=0.14.4",
+]
+
+[tool.ruff.lint]
+select = ["I", "E4", "E7", "E9", "F", "W", "UP"]
+ignore = ["E741"]  # https://docs.astral.sh/ruff/rules/ambiguous-variable-name/
+fixable = ["ALL"]
+unfixable = []
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_configs = true
+show_error_codes = true
+check_untyped_defs = true
+namespace_packages = true
+disallow_untyped_defs = true
+
+# [[tool.mypy.overrides]]
+# module = "fitz"
+# ignore_missing_imports = true
