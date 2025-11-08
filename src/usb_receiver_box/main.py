@@ -4,25 +4,62 @@ from pydantic import BaseModel
 
 
 class Param(BaseModel):
-    width: float = 100.0
-    height: float = 100.0
+    hole_width: float = 12.0
+    hole_depth: float = 4.5
+    hole_height: float = 10.0
+
+    columns: int = 2
+    rows: int = 2
+
+    margin: float = 5.0
+    spacing_x: float = 5.0
+    spacing_y: float = 5.0
 
     @property
     def filename(self) -> str:
-        return f"v{ver()}-{self.width}x{self.height}.stl"
+        return f"v{ver()}-{self.columns}x{self.rows}.stl"
 
 
 def build(param: Param) -> cq.Workplane:
     result = cq.Workplane("XY")
-    result = result.polyline(
-        [
-            (0, 0),
-            (param.width, 10),
-            (param.height, 20),
-            (0, 0),
-        ]
+
+    width = (
+        param.margin * 2
+        + param.hole_width * param.columns
+        + param.spacing_x * (param.columns - 1)
     )
-    result = result.close()
-    result = result.extrude(10)
+    depth = (
+        param.margin * 2
+        + param.hole_depth * param.rows
+        + param.spacing_y * (param.rows - 1)
+    )
+    height = param.hole_height + 2
+
+    print(f"Width x Depth: {width} x {depth}")
+
+    result = result.box(width, depth, height).edges("|Z").fillet(2)
+
+    # Dril square holes with {hole_width x hole_depth}
+    for col in range(param.columns):
+        for row in range(param.rows):
+            x = (
+                -width / 2
+                + param.margin
+                + param.hole_width / 2
+                + col * (param.hole_width + param.spacing_x)
+            )
+            y = (
+                -depth / 2
+                + param.margin
+                + param.hole_depth / 2
+                + row * (param.hole_depth + param.spacing_y)
+            )
+            hole_box = (
+                cq.Workplane("XY")
+                .box(param.hole_width, param.hole_depth, param.hole_height)
+                .translate((x, y, param.hole_height / 2))
+            )
+            hole_box = hole_box.edges("|Z").fillet(0.5)
+            result = result.cut(hole_box)
 
     return result
