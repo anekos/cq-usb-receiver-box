@@ -4,16 +4,16 @@ from pydantic import BaseModel
 
 
 class Param(BaseModel):
-    hole_width: float = 12.0
-    hole_depth: float = 4.5
-    hole_height: float = 10.0
+    hole_width: float = 14.0
+    hole_depth: float = 4.6
+    hole_height: float = 13.0
 
-    columns: int = 2
-    rows: int = 2
+    columns: int = 6
+    rows: int = 6
 
     margin: float = 5.0
-    spacing_x: float = 5.0
-    spacing_y: float = 5.0
+    spacing_x: float = 6.0
+    spacing_y: float = 7.0
 
     @property
     def filename(self) -> str:
@@ -57,7 +57,7 @@ def build(param: Param) -> cq.Workplane:
             hole_box = (
                 cq.Workplane("XY")
                 .box(param.hole_width, param.hole_depth, param.hole_height)
-                .translate((x, y, param.hole_height / 2))
+                .translate((x, y, (height - param.hole_height) / 2))
             )
             hole_box = hole_box.edges("|Z").fillet(0.5)
             result = result.cut(hole_box)
