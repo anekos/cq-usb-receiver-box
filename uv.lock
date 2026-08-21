@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 2
 requires-python = ">=3.11"
 
 [[package]]
@@ -234,15 +234,15 @@ wheels = [
 
 [[package]]
 name = "click-cadquery"
-version = "0.2.0"
+version = "0.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/65/ec/77a6d645e21b515ade7f98860857196229a3e0f704306c60ac10f1ec19f7/click_cadquery-0.2.0.tar.gz", hash = "sha256:4b39dc0bf4221cf3200cab08e48e1d0441f3d56ad805aeb0c6d52b0bb3d46926", size = 3196, upload-time = "2025-10-11T04:20:10.967Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7f/2f/7522bc36e187bfe253bd6c021e045e01275ed5401cf699ab4302701e648b/click_cadquery-0.4.0.tar.gz", hash = "sha256:06ec86e19e39dc1ef2970616528ee1a05b08b968238a5b348fbfd2c0884ab37a", size = 4307, upload-time = "2026-08-20T23:45:25.823Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b0/6d/49dfd13f9779dd29ad7a541bf3b04b396009dd124cf8303a67c71863ef70/click_cadquery-0.2.0-py3-none-any.whl", hash = "sha256:b2f2b8cb9a17db624f39002379414c402a0c08b93b64e54c0d6454bca04aa183", size = 4284, upload-time = "2025-10-11T04:20:09.699Z" },
+    { url = "https://files.pythonhosted.org/packages/d6/93/b142daf70ce7cabf83027808169677f3b3ac7abc97f25befa805cce156c6/click_cadquery-0.4.0-py3-none-any.whl", hash = "sha256:ba4e5012228510e592cab852f12d992e718138f01a3733bd2e75b69305bfd549", size = 5369, upload-time = "2026-08-20T23:45:24.482Z" },
 ]
 
 [[package]]
@@ -1631,7 +1631,7 @@ dev = [
 dev = [
     { name = "cadquery", specifier = ">=2.6.1" },
     { name = "click", specifier = ">=8.3.0" },
-    { name = "click-cadquery", specifier = ">=0.2.0" },
+    { name = "click-cadquery", specifier = ">=0.4.0" },
     { name = "mypy", specifier = ">=1.18.2" },
     { name = "pydantic", specifier = ">=2.12.4" },
     { name = "pytest", specifier = ">=8.4.2" },

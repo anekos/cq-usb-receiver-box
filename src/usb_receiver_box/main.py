@@ -1,9 +1,9 @@
 import cadquery as cq
+from click_cadquery import BuildParam
 from click_cadquery.git import version_number as ver
-from pydantic import BaseModel
 
 
-class Param(BaseModel):
+class Param(BuildParam):
     hole_width: float = 14.0
     hole_depth: float = 4.6
     hole_height: float = 13.0
