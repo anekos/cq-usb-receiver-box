@@ -1,14 +1,14 @@
 .PHONY: interactive
 interactive:
-	uv run usb-receiver-box -- interactive
+	uv run app -- interactive
 
 .PHONY: build
 build:
-	axe src/**/*.py -- uv run usb-receiver-box -- build
+	axe src/**/*.py -- uv run app -- build
 
 .PHONY: watch
 watch:
-	axe src/**/*.py -- uv run usb-receiver-box -- build --show
+	axe src/**/*.py -- uv run app -- build --show
 
 .PHONY: setup
 setup:

@@ -10,7 +10,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.scripts]
-usb-receiver-box = "usb_receiver_box:main"
+app = "usb_receiver_box:main"
 
 [build-system]
 requires = ["uv_build>=0.9.7,<0.10.0"]
